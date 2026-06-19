@@ -2,6 +2,7 @@ package in.sarthak.controller;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.security.Principal;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -36,14 +37,14 @@ public class TaskController {
 	}
 
 	@GetMapping
-	public String getTasks(
+	public String getTasks(Principal principal,
 			@RequestParam(required = false) String q,
 			@RequestParam(defaultValue = "0") @Min(value = 0, message = "Page number cannot be negative") int page,
 			@RequestParam(defaultValue = "newest") String sort,
 			Model model) {
 
 		String selectedSort = normalizeSort(sort);
-		Page<in.sarthak.models.Task> taskPage = taskServices.searchTasks(q,
+		Page<in.sarthak.models.Task> taskPage = taskServices.searchTasks(principal.getName(), q,
 				PageRequest.of(page, PAGE_SIZE, resolveSort(selectedSort)));
 
 		model.addAttribute("tasks", taskPage.getContent());
@@ -52,42 +53,43 @@ public class TaskController {
 		model.addAttribute("currentPage", page);
 		model.addAttribute("totalPages", taskPage.getTotalPages());
 		model.addAttribute("totalElements", taskPage.getTotalElements());
-		model.addAttribute("totalTasks", taskServices.countAll());
-		model.addAttribute("completedTasks", taskServices.countCompleted());
-		model.addAttribute("pendingTasks", taskServices.countPending());
+		model.addAttribute("totalTasks", taskServices.countAll(principal.getName()));
+		model.addAttribute("completedTasks", taskServices.countCompleted(principal.getName()));
+		model.addAttribute("pendingTasks", taskServices.countPending(principal.getName()));
+		model.addAttribute("username", principal.getName());
 		return "tasks";
 	}
 
 	@PostMapping
-	public String createTasks(
+	public String createTasks(Principal principal,
 			@RequestParam @NotBlank(message = "Task title is required")
 			@Size(min = 1, max = 200, message = "Title must be between 1 and 200 characters") String title,
 			RedirectAttributes redirectAttributes) {
 
-		taskServices.createTasks(title);
+		taskServices.createTasks(principal.getName(), title);
 		redirectAttributes.addFlashAttribute("successMessage", "Task added successfully");
 		return "redirect:/tasks";
 	}
 
-	@GetMapping("/{id}/delete")
-	public String deleteTasks(
+	@PostMapping("/{id}/delete")
+	public String deleteTasks(Principal principal,
 			@PathVariable @Positive(message = "Task id must be positive") Long id,
 			@RequestParam(required = false) String q,
 			@RequestParam(defaultValue = "newest") String sort,
 			@RequestParam(defaultValue = "0") @Min(value = 0, message = "Page number cannot be negative") int page) {
 
-		taskServices.deleteTasks(id);
+		taskServices.deleteTasks(principal.getName(), id);
 		return redirectToTasks(q, sort, page);
 	}
 
-	@GetMapping("/{id}/toggle")
-	public String toggleTasks(
+	@PostMapping("/{id}/toggle")
+	public String toggleTasks(Principal principal,
 			@PathVariable @Positive(message = "Task id must be positive") Long id,
 			@RequestParam(required = false) String q,
 			@RequestParam(defaultValue = "newest") String sort,
 			@RequestParam(defaultValue = "0") @Min(value = 0, message = "Page number cannot be negative") int page) {
 
-		taskServices.toggleTasks(id);
+		taskServices.toggleTasks(principal.getName(), id);
 		return redirectToTasks(q, sort, page);
 	}
 

@@ -26,4 +26,10 @@ public class WebExceptionHandler {
 		redirectAttributes.addFlashAttribute("titleError", ex.getMessage());
 		return "redirect:/tasks";
 	}
+
+	@ExceptionHandler({ TaskNotFoundException.class, UsernameAlreadyExistsException.class })
+	public String handleApplicationError(RuntimeException ex, RedirectAttributes redirectAttributes) {
+		redirectAttributes.addFlashAttribute("titleError", ex.getMessage());
+		return "redirect:/tasks";
+	}
 }

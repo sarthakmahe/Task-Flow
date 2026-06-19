@@ -1,13 +1,18 @@
 package in.sarthak.models;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.ConstraintMode;
 import jakarta.persistence.Entity;
+import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Data
@@ -23,6 +28,11 @@ public class Task {
 	private String title;
 
 	private boolean completed;
+
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "owner_id", nullable = false, foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT))
+	@JsonIgnore
+	private AppUser owner;
 
 	   
 	   public String getTitle() {
@@ -47,4 +57,12 @@ public class Task {
 	   public void setCompleted(boolean completed) {
 		   this.completed = completed;
 	   }	
+
+	   public AppUser getOwner() {
+		   return owner;
+	   }
+
+	   public void setOwner(AppUser owner) {
+		   this.owner = owner;
+	   }
 }

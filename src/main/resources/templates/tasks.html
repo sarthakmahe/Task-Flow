@@ -145,6 +145,15 @@
             gap: 0.65rem;
         }
 
+        .account-actions { display: flex; align-items: center; gap: 0.45rem; }
+        .account-name { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
+        .logout-button {
+            border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+            border-radius: 8px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.78rem;
+            font-weight: 700; cursor: pointer;
+        }
+        .logout-button:hover { color: var(--danger); border-color: var(--danger); }
+
         .theme-toggle {
             width: 42px;
             height: 42px;
@@ -705,6 +714,8 @@
             transition: opacity 0.2s;
         }
 
+        .task-action-form { display: contents; }
+
         .task-item:hover .task-actions {
             opacity: 1;
         }
@@ -831,6 +842,13 @@
             </div>
         </div>
         <div class="topbar-actions">
+            <div class="account-actions">
+                <span class="account-name" th:text="${username}">Account</span>
+                <form th:action="@{/auth/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button class="logout-button" type="submit">Sign out</button>
+                </form>
+            </div>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                 <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="4"/>
@@ -886,6 +904,7 @@
             <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}">Success</div>
 
             <form th:action="@{/tasks}" method="POST" class="add-form">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                 <div class="input-wrap">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -960,11 +979,17 @@
                     <div th:each="task : ${tasks}"
                          th:class="${task.completed} ? 'task-item completed' : 'task-item'">
 
-                        <a th:href="@{/tasks/{id}/toggle(id=${task.id}, q=${searchQuery}, sort=${selectedSort}, page=${currentPage})}" class="task-check" title="Mark complete">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                <polyline points="20 6 9 17 4 12"/>
-                            </svg>
-                        </a>
+                        <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post" class="task-action-form">
+                            <input type="hidden" name="q" th:value="${searchQuery}">
+                            <input type="hidden" name="sort" th:value="${selectedSort}">
+                            <input type="hidden" name="page" th:value="${currentPage}">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button type="submit" class="task-check" title="Mark complete" aria-label="Toggle task status">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </button>
+                        </form>
 
                         <div class="task-body">
                             <div class="task-title" th:text="${task.title}">Task title</div>
@@ -973,21 +998,20 @@
                         </div>
 
                         <div class="task-actions">
-                            <a th:href="@{/tasks/{id}/toggle(id=${task.id}, q=${searchQuery}, sort=${selectedSort}, page=${currentPage})}"
-                               class="btn-icon toggle" title="Toggle status">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                                    <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                                </svg>
-                            </a>
-                            <a th:href="@{/tasks/{id}/delete(id=${task.id}, q=${searchQuery}, sort=${selectedSort}, page=${currentPage})}"
-                               class="btn-icon delete" title="Delete task">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="3 6 5 6 21 6"/>
-                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                                    <path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-                                </svg>
-                            </a>
+                            <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post" class="task-action-form">
+                                <input type="hidden" name="q" th:value="${searchQuery}"><input type="hidden" name="sort" th:value="${selectedSort}"><input type="hidden" name="page" th:value="${currentPage}">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn-icon toggle" title="Toggle status" aria-label="Toggle task status">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                                </button>
+                            </form>
+                            <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" class="task-action-form">
+                                <input type="hidden" name="q" th:value="${searchQuery}"><input type="hidden" name="sort" th:value="${selectedSort}"><input type="hidden" name="page" th:value="${currentPage}">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn-icon delete" title="Delete task" aria-label="Delete task">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>

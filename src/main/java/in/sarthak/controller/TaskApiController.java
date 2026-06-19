@@ -1,5 +1,7 @@
 package in.sarthak.controller;
 
+import java.security.Principal;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -39,35 +41,35 @@ public class TaskApiController {
 
 	@GetMapping
 	@Operation(summary = "Get tasks with optional search and pagination")
-	public Page<Task> getTasks(
+	public Page<Task> getTasks(Principal principal,
 			@RequestParam(required = false) String q,
 			@PageableDefault(size = 5, sort = "id", direction = Sort.Direction.DESC) Pageable pageable) {
-		return taskServices.searchTasks(q, pageable);
+		return taskServices.searchTasks(principal.getName(), q, pageable);
 	}
 
 	@GetMapping("/{id}")
 	@Operation(summary = "Get a task by ID")
-	public Task getTaskById(@PathVariable @Positive(message = "Task id must be positive") Long id) {
-		return taskServices.getTaskById(id);
+	public Task getTaskById(Principal principal, @PathVariable @Positive(message = "Task id must be positive") Long id) {
+		return taskServices.getTaskById(principal.getName(), id);
 	}
 
 	@PostMapping
 	@Operation(summary = "Create a new task")
-	public ResponseEntity<Task> createTask(@Valid @RequestBody TaskRequest request) {
-		Task task = taskServices.createTasks(request.getTitle());
+	public ResponseEntity<Task> createTask(Principal principal, @Valid @RequestBody TaskRequest request) {
+		Task task = taskServices.createTasks(principal.getName(), request.getTitle());
 		return ResponseEntity.status(HttpStatus.CREATED).body(task);
 	}
 
 	@PatchMapping("/{id}/toggle")
 	@Operation(summary = "Toggle task completion status")
-	public Task toggleTask(@PathVariable @Positive(message = "Task id must be positive") Long id) {
-		return taskServices.toggleTasks(id);
+	public Task toggleTask(Principal principal, @PathVariable @Positive(message = "Task id must be positive") Long id) {
+		return taskServices.toggleTasks(principal.getName(), id);
 	}
 
 	@DeleteMapping("/{id}")
 	@Operation(summary = "Delete a task")
-	public ResponseEntity<Void> deleteTask(@PathVariable @Positive(message = "Task id must be positive") Long id) {
-		taskServices.deleteTasks(id);
+	public ResponseEntity<Void> deleteTask(Principal principal, @PathVariable @Positive(message = "Task id must be positive") Long id) {
+		taskServices.deleteTasks(principal.getName(), id);
 		return ResponseEntity.noContent().build();
 	}
 }
