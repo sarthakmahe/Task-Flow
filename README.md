@@ -2,7 +2,7 @@
 
 ## Overview
 
-<<<<<<< HEAD
+
 TaskFlow is a Spring Boot-based task management application that helps users create, update, track, and manage daily tasks efficiently. The application provides a clean user interface along with REST APIs for task operations.
 
 ## Features
@@ -275,7 +275,7 @@ http://localhost:8080/api-docs
 ## Author
 
 Sarthak Maheshwari
-<<<<<<< HEAD
+
 
 GitHub: https://github.com/sarthakmahe
 =======
