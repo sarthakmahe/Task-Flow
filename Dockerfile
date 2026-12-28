@@ -6,7 +6,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN mvn clean package -DskipTests
+RUN mvn --settings maven-settings.xml clean package -DskipTests
 
 # Stage 2: Run application
 FROM eclipse-temurin:17-jre
