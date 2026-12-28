@@ -64,11 +64,27 @@ public class TaskController {
 	public String createTasks(Principal principal,
 			@RequestParam @NotBlank(message = "Task title is required")
 			@Size(min = 1, max = 200, message = "Title must be between 1 and 200 characters") String title,
+			@RequestParam(required = false) @Size(max = 2000, message = "Description must be at most 2000 characters") String description,
 			RedirectAttributes redirectAttributes) {
 
-		taskServices.createTasks(principal.getName(), title);
+		taskServices.createTasks(principal.getName(), title, description);
 		redirectAttributes.addFlashAttribute("successMessage", "Task added successfully");
 		return "redirect:/tasks";
+	}
+
+	@PostMapping("/{id}/edit")
+	public String updateTask(Principal principal,
+			@PathVariable @Positive(message = "Task id must be positive") Long id,
+			@RequestParam @NotBlank(message = "Task title is required")
+			@Size(max = 200, message = "Title must be between 1 and 200 characters") String title,
+			@RequestParam(required = false) @Size(max = 2000, message = "Description must be at most 2000 characters") String description,
+			@RequestParam(required = false) String q,
+			@RequestParam(defaultValue = "newest") String sort,
+			@RequestParam(defaultValue = "0") @Min(value = 0, message = "Page number cannot be negative") int page,
+			RedirectAttributes redirectAttributes) {
+		taskServices.updateTask(principal.getName(), id, title, description);
+		redirectAttributes.addFlashAttribute("successMessage", "Task updated successfully");
+		return redirectToTasks(q, sort, page);
 	}
 
 	@PostMapping("/{id}/delete")

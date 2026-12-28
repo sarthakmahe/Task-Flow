@@ -28,13 +28,21 @@ public class TaskServices {
 		return taskRepository.findByOwnerUsernameAndTitleContainingIgnoreCase(username, keyword.trim(), pageable);
 	}
 
-	public Task createTasks(String username, String title) {
+	public Task createTasks(String username, String title, String description) {
 		AppUser owner = userRepository.findByUsername(username)
 				.orElseThrow(() -> new TaskNotFoundException("Account not found"));
 		Task task = new Task();
 		task.setTitle(title.trim());
+		task.setDescription(description == null || description.isBlank() ? null : description.trim());
 		task.setCompleted(false);
 		task.setOwner(owner);
+		return taskRepository.save(task);
+	}
+
+	public Task updateTask(String username, Long id, String title, String description) {
+		Task task = findOwnedTask(username, id);
+		task.setTitle(title.trim());
+		task.setDescription(description == null || description.isBlank() ? null : description.trim());
 		return taskRepository.save(task);
 	}
 

@@ -18,6 +18,10 @@ import org.springframework.test.context.TestExecutionListeners;
 import org.springframework.test.context.support.DependencyInjectionTestExecutionListener;
 
 import jakarta.servlet.http.Cookie;
+import in.sarthak.repository.TaskRepository;
+import in.sarthak.services.TaskServices;
+import in.sarthak.exception.TaskNotFoundException;
+import org.springframework.data.domain.PageRequest;
 
 @SpringBootTest(properties = {
 		"spring.datasource.url=jdbc:h2:mem:authflow;DB_CLOSE_DELAY=-1",
@@ -29,6 +33,17 @@ import jakarta.servlet.http.Cookie;
 @TestExecutionListeners(DependencyInjectionTestExecutionListener.class)
 class AuthFlowTests {
 	@Autowired MockMvc mvc;
+	@Autowired TaskRepository taskRepository;
+	@Autowired TaskServices taskServices;
+
+	@Test
+	void openApiDescribesTaskEditingAndBearerAuthentication() throws Exception {
+		mvc.perform(get("/api-docs")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
+				.andExpect(jsonPath("$.paths['/api/tasks/{id}'].put.security[0].bearerAuth").isArray())
+				.andExpect(jsonPath("$.components.schemas.TaskRequest.properties.description").exists())
+				.andExpect(jsonPath("$.paths['/api/auth/signup'].post.responses['201']").exists());
+	}
 
 	@Test
 	void expiredFormShowsHelpfulError() throws Exception {
@@ -50,8 +65,31 @@ class AuthFlowTests {
 		assertNotNull(token);
 		MvcResult tasks = mvc.perform(get("/tasks").cookie(token)).andExpect(status().isOk()).andReturn();
 		mvc.perform(post("/tasks").cookie(token).session(session(tasks)).param("_csrf", csrf(tasks))
-				.param("title", "First task"))
+				.param("title", "First task").param("description", "Bring notes <and> coffee"))
 				.andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/tasks"));
+		mvc.perform(post("/tasks").cookie(token).session(session(tasks)).param("_csrf", csrf(tasks))
+				.param("title", "Task without description"))
+				.andExpect(status().is3xxRedirection());
+		mvc.perform(get("/tasks").cookie(token)).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Bring notes &lt;and&gt; coffee")))
+				.andExpect(content().string(containsString("Task without description")));
+		var task = taskRepository.findByOwnerUsernameAndTitleContainingIgnoreCase("alice", "First task", PageRequest.of(0, 5)).getContent().get(0);
+		mvc.perform(post("/tasks/{id}/edit", task.getId()).cookie(token).session(session(tasks)).param("_csrf", csrf(tasks))
+				.param("title", "Updated task").param("description", "Updated details")
+				.param("q", "Updated").param("sort", "oldest").param("page", "0"))
+				.andExpect(redirectedUrl("/tasks?page=0&sort=oldest&q=Updated"));
+		mvc.perform(get("/tasks").cookie(token)).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Updated task")))
+				.andExpect(content().string(containsString("Updated details")));
+		mvc.perform(post("/tasks/{id}/edit", task.getId()).cookie(token).session(session(tasks)).param("_csrf", csrf(tasks))
+				.param("title", "   ").param("description", "Should not save"))
+				.andExpect(status().is3xxRedirection());
+		assertEquals("Updated task", taskRepository.findById(task.getId()).orElseThrow().getTitle());
+		assertThrows(TaskNotFoundException.class, () -> taskServices.updateTask("another-user", task.getId(), "No access", null));
+		mvc.perform(put("/api/tasks/{id}", task.getId()).cookie(token).contentType("application/json")
+				.content("{\"title\":\"API update\",\"description\":\"API details\"}"))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.title").value("API update"))
+				.andExpect(jsonPath("$.description").value("API details"));
 		MvcResult logout = mvc.perform(post("/auth/logout").cookie(token).session(session(tasks))
 				.param("_csrf", csrf(tasks))).andExpect(status().is3xxRedirection())
 				.andExpect(redirectedUrl("/auth/login")).andReturn();

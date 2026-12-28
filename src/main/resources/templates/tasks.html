@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -811,7 +811,7 @@
 
             .clock-time { font-size: 1rem; }
 
-            .add-form { flex-direction: column; }
+            .add-form { flex-direction: column; align-items: stretch; }
             .btn-add { justify-content: center; }
 
             .search-form { flex-direction: column; align-items: stretch; }
@@ -824,9 +824,50 @@
             .card-section { padding: 1.15rem; }
         }
     </style>
+
+    <style>
+        :root { --primary:#34312e; --primary-hover:#171615; --primary-light:#f0e7dd; --success:#966046; --success-light:#f6eee8; --danger:#a64c38; --danger-light:#faede7; --surface:#fffdf9; --surface-2:#f7f4ee; --border:#e2ddd5; --border-hover:#c9beb2; --text:#262523; --text-secondary:#756d64; --text-muted:#91877c; --radius:5px; --radius-sm:4px; --shadow-sm:none; --shadow-md:0 14px 40px rgba(44,64,45,.06); }
+        [data-theme="dark"] { --primary:#e1b59a; --primary-hover:#f0d0b9; --primary-light:#493b33; --success:#e1b59a; --success-light:#3b302a; --danger:#efa995; --danger-light:#4b302c; --surface:#282624; --surface-2:#211f1d; --border:#514a44; --border-hover:#8b7e72; --text:#f4eee7; --text-secondary:#d2c7bc; --text-muted:#b4a79b; --shadow-md:none; }
+        body {font-family:'DM Sans',sans-serif;background:#f6f3ed;background-image:none;}
+        [data-theme="dark"] body {background:#1b1a19;background-image:none}
+        .page {max-width:1000px;padding:2rem 2rem 4rem}
+        .topbar {padding-bottom:1.6rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem;gap:20px}
+        .brand-icon {border-radius:50%;background:var(--primary);box-shadow:none;width:36px;height:36px}
+        .brand-icon svg {width:22px;height:22px;fill:none;color:#fff}
+        [data-theme="dark"] .brand-icon svg {fill:none;color:#28201c}
+        .brand-text h1 {font-size:1.18rem;letter-spacing:-.05em}.brand-text span {font-size:.7rem;color:var(--text-secondary)}
+        .topbar-clock {background:transparent;border:0;border-left:1px solid var(--border);border-radius:0;box-shadow:none;padding:0 0 0 1.2rem;min-width:180px}
+        .clock-date {color:var(--text-secondary);font-size:.65rem}.clock-time {font-size:1rem}.clock-remaining {font-size:.65rem;color:var(--text-secondary)}
+        .theme-toggle,.logout-button {box-shadow:none;border-radius:4px;background:transparent}.account-name {color:var(--text-secondary)}
+        .stats {gap:0;margin-bottom:0;background:var(--surface);border:1px solid var(--border);border-bottom:0}
+        .stat-card {border:0;border-right:1px solid var(--border);border-radius:0;padding:1.35rem 1.5rem;background:transparent;box-shadow:none}.stat-card:last-child{border-right:0}
+        .stat-label {font-size:.65rem;letter-spacing:.12em;margin-bottom:.55rem}.stat-value {font:400 2rem/1 'DM Serif Display',Georgia,serif}.stat-card.accent .stat-value,.stat-card.success .stat-value {color:var(--text)}
+        .progress-section {border-radius:0;margin-bottom:2rem;padding:1.2rem 1.5rem 1.4rem;box-shadow:none}.progress-header span {font-size:.75rem}.progress-fill {background:var(--primary)}
+        .main-card {border-radius:5px;box-shadow:var(--shadow-md)}.card-section {padding:1.7rem 2rem}.section-title,.task-list-header h2 {font:400 1.5rem/1.2 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;margin-bottom:1rem}
+        .add-form {align-items:flex-end}.task-fields {flex:1;min-width:0}.task-fields label {display:block;margin:0 0 .4rem;font-size:.78rem;font-weight:700;color:var(--text-secondary)}.task-fields label:not(:first-child){margin-top:1rem}.task-fields label span {font-weight:400;color:var(--text-muted);margin-left:.3rem}.task-fields textarea {display:block;width:100%;resize:vertical;min-height:78px;padding:.75rem 1rem;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text);font:inherit;font-size:.9rem}.task-fields textarea:focus {outline:2px solid var(--primary);outline-offset:2px}.task-description {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-secondary);font-size:.83rem;line-height:1.55;margin:.35rem 0 .2rem}
+        .add-form input,.search-form input,.sort-select {border:1px solid var(--border);border-radius:4px;background:var(--surface-2);min-height:46px}.add-form input:focus,.search-form input:focus,.sort-select:focus {border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+        .btn-add {border-radius:4px;background:var(--primary);box-shadow:none;color:#fff}.btn-add:hover {box-shadow:none;background:var(--primary-hover)}[data-theme="dark"] .btn-add {color:#28201c}
+        .btn-search,.btn-clear {border-radius:4px}.search-form {margin-bottom:0}.task-list-header {margin-bottom:.8rem}.task-list-header h2 {margin:0}.badge-count {background:var(--primary-light);color:var(--primary);border-radius:3px}
+        .task-list {gap:0}.task-item,.task-item.completed {border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;padding:1rem .15rem;box-shadow:none}.task-item:hover,.task-item.completed:hover {background:transparent;box-shadow:none;border-color:var(--border)}
+        .task-check {border-color:var(--border-hover);background:transparent}.task-item.completed .task-check {background:var(--success);border-color:var(--success)}.task-actions {opacity:1}.btn-icon {border-color:transparent;background:transparent}.task-status {font-size:.62rem;letter-spacing:.08em;padding:.1rem 0;background:transparent;color:var(--text-secondary)}.status-done {background:transparent;color:var(--success)}
+        .task-list {gap:.75rem}.task-item,.task-item.completed {align-items:flex-start;gap:1rem;border:1px solid var(--border);border-radius:8px;padding:1.15rem;background:var(--surface-2)}
+        .task-item:hover,.task-item.completed:hover {background:var(--surface-2);border-color:var(--border-hover)}.task-item.completed {border-left:3px solid var(--success)}
+        .task-check {margin-top:.12rem;width:24px;height:24px}.task-title {font-size:1rem;font-weight:700;line-height:1.45}.task-description {margin:.45rem 0;max-width:65ch}.task-status {display:inline-block;margin-top:.55rem;padding:.25rem .5rem;border-radius:3px;background:var(--primary-light);font-size:.62rem}.task-actions {gap:.25rem}.btn-icon {width:36px;height:36px}
+        .edit-task {margin-top:.7rem}.edit-task summary {display:inline-flex;gap:.4rem;align-items:center;cursor:pointer;color:var(--primary);font-size:.78rem;font-weight:700;list-style:none}.edit-task summary::-webkit-details-marker {display:none}.edit-task summary:hover {text-decoration:underline}.edit-task summary:focus-visible,.cancel-edit:focus-visible,textarea:focus-visible {outline:2px solid var(--primary);outline-offset:3px}
+        .edit-form {margin-top:1rem;padding:1rem;border:1px solid var(--border);border-radius:5px;background:var(--surface)}.edit-form input[type=text] {display:block;width:100%;min-height:44px;padding:.7rem .8rem;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text);font:inherit}.edit-actions {display:flex;gap:.6rem;align-items:center;margin-top:1rem}.cancel-edit {padding:.7rem .9rem;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+        @media(max-width:480px){.task-item,.task-item.completed{gap:.65rem;padding:.85rem}.task-actions{gap:0}.btn-icon{width:32px;height:32px}.edit-form{padding:.75rem}}
+        .status-notice {position:fixed;left:50%;transform:translateX(-50%);bottom:1.5rem;z-index:10;max-width:min(390px,calc(100vw - 2rem));padding:.85rem 1.1rem;border:1px solid var(--border);border-left:4px solid var(--success);border-radius:5px;background:var(--surface);color:var(--text);box-shadow:0 12px 35px rgba(0,0,0,.16);font-size:.86rem;font-weight:600}.status-notice.error {border-left-color:var(--danger)}.status-notice[hidden] {display:none}.task-check:disabled,.btn-icon:disabled {opacity:.55;cursor:wait}
+        @media(max-width:480px){.status-notice{bottom:1rem;width:max-content}}
+        .empty-icon {border-radius:50%}.page-btn {border-radius:4px}.footer {text-align:left;margin-top:2rem;color:var(--text-muted)}
+        a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid var(--primary);outline-offset:3px}
+        @media(max-width:700px){.page{padding:1.2rem 1rem 3rem}.topbar{align-items:flex-start;flex-wrap:wrap;margin-bottom:1.5rem}.topbar-actions{flex-wrap:wrap;justify-content:flex-end}.topbar-clock{min-width:0}.account-actions{flex-wrap:wrap}.card-section{padding:1.3rem}.stat-card{padding:1rem}.stat-value{font-size:1.6rem}}
+        @media(max-width:560px){.add-form{align-items:stretch}}
+        @media(max-width:480px){.topbar-actions{width:100%;justify-content:flex-start}.topbar-clock{margin-left:auto}.stats{gap:0}.stat-card{padding:.8rem .65rem}.stat-label{font-size:.58rem}.task-actions{opacity:1}.search-form{gap:.5rem}.section-title,.task-list-header h2{font-size:1.35rem}}
+    </style>
 </head>
 
 <body>
+<div id="status-notice" class="status-notice" role="status" aria-live="polite" hidden></div>
 
 <div class="page">
 
@@ -834,11 +875,11 @@
     <div class="topbar">
         <div class="brand">
             <div class="brand-icon">
-                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                <svg viewBox="0 0 32 32" aria-hidden="true" width="22" height="22" fill="none"><path d="M8 9h16M8 15h10M8 21h7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="m19 21 2.5 2.5L26 18.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="brand-text">
                 <h1>TaskFlow</h1>
-                <span>Productivity Dashboard</span>
+                <span>A little space for your day</span>
             </div>
         </div>
         <div class="topbar-actions">
@@ -885,7 +926,7 @@
     <!-- Progress bar -->
     <div class="progress-section" th:with="pct=${totalTasks > 0 ? (completedTasks * 100 / totalTasks) : 0}">
         <div class="progress-header">
-            <span>Overall Progress</span>
+            <span>Your progress</span>
             <strong th:text="${pct} + '%'">0%</strong>
         </div>
         <div class="progress-track">
@@ -898,31 +939,36 @@
 
         <!-- Add task -->
         <div class="card-section">
-            <div class="section-title">Create New Task</div>
+            <div class="section-title">Add to your list</div>
 
             <div th:if="${titleError}" class="alert alert-error" th:text="${titleError}">Error</div>
             <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}">Success</div>
 
             <form th:action="@{/tasks}" method="POST" class="add-form">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="task-fields">
+                <label for="task-title">Task</label>
                 <div class="input-wrap">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
                     </svg>
-                    <input type="text" name="title" placeholder="What needs to be done?" maxlength="200" required>
+                    <input id="task-title" type="text" name="title" placeholder="What’s on your mind?" maxlength="200" required>
+                </div>
+                <label for="task-description">Description <span>Optional</span></label>
+                <textarea id="task-description" name="description" maxlength="2000" rows="3" placeholder="Add a little more detail..."></textarea>
                 </div>
                 <button type="submit" class="btn-add">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
                     </svg>
-                    Add Task
+                    Add task
                 </button>
             </form>
         </div>
 
         <!-- Search tasks -->
         <div class="card-section">
-            <div class="section-title">Search Tasks</div>
+            <div class="section-title">Find something</div>
             <form th:action="@{/tasks}" method="GET" class="search-form">
                 <input type="hidden" name="page" value="0">
                 <div class="input-wrap">
@@ -931,6 +977,7 @@
                     </svg>
                     <input type="text"
                            name="q"
+                           aria-label="Search tasks"
                            placeholder="Type keyword to search..."
                            th:value="${searchQuery}">
                 </div>
@@ -971,20 +1018,20 @@
             <div th:if="${totalElements > 0}">
                 <div class="task-list-header">
                     <h2 th:if="${searchQuery != null and !#strings.isEmpty(searchQuery)}">Search Results</h2>
-                    <h2 th:unless="${searchQuery != null and !#strings.isEmpty(searchQuery)}">Your Tasks</h2>
+                    <h2 th:unless="${searchQuery != null and !#strings.isEmpty(searchQuery)}">Your list</h2>
                     <span class="badge-count" th:text="${totalElements} + ' items'">0 items</span>
                 </div>
 
                 <div class="task-list">
                     <div th:each="task : ${tasks}"
-                         th:class="${task.completed} ? 'task-item completed' : 'task-item'">
+                         th:class="${task.completed} ? 'task-item completed' : 'task-item'" th:attr="data-task-id=${task.id}">
 
-                        <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post" class="task-action-form">
+                        <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post" class="task-action-form toggle-form">
                             <input type="hidden" name="q" th:value="${searchQuery}">
                             <input type="hidden" name="sort" th:value="${selectedSort}">
                             <input type="hidden" name="page" th:value="${currentPage}">
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                            <button type="submit" class="task-check" title="Mark complete" aria-label="Toggle task status">
+                            <button type="submit" class="task-check" th:title="${task.completed} ? 'Mark as pending' : 'Mark complete'" th:aria-label="${task.completed} ? 'Mark as pending' : 'Mark complete'">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
@@ -993,12 +1040,27 @@
 
                         <div class="task-body">
                             <div class="task-title" th:text="${task.title}">Task title</div>
+                            <p class="task-description" th:if="${task.description != null and !#strings.isEmpty(task.description)}" th:text="${task.description}">Task description</p>
                             <span th:class="${task.completed} ? 'task-status status-done' : 'task-status status-pending'"
                                   th:text="${task.completed} ? 'Completed' : 'Pending'">Pending</span>
+                            <details class="edit-task">
+                                <summary th:aria-label="'Edit task: ' + ${task.title}">Edit <span aria-hidden="true">↗</span></summary>
+                                <form th:action="@{/tasks/{id}/edit(id=${task.id})}" method="post" class="edit-form task-fields">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <input type="hidden" name="q" th:value="${searchQuery}">
+                                    <input type="hidden" name="sort" th:value="${selectedSort}">
+                                    <input type="hidden" name="page" th:value="${currentPage}">
+                                    <label th:for="'edit-title-' + ${task.id}">Task</label>
+                                    <input th:id="'edit-title-' + ${task.id}" type="text" name="title" th:value="${task.title}" maxlength="200" required>
+                                    <label th:for="'edit-description-' + ${task.id}">Description <span>Optional</span></label>
+                                    <textarea th:id="'edit-description-' + ${task.id}" name="description" maxlength="2000" rows="3" th:text="${task.description}"></textarea>
+                                    <div class="edit-actions"><button type="submit" class="btn-add">Save changes</button><button type="button" class="cancel-edit" onclick="this.form.reset(); this.closest('details').open = false">Cancel</button></div>
+                                </form>
+                            </details>
                         </div>
 
                         <div class="task-actions">
-                            <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post" class="task-action-form">
+                            <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post" class="task-action-form toggle-form">
                                 <input type="hidden" name="q" th:value="${searchQuery}"><input type="hidden" name="sort" th:value="${selectedSort}"><input type="hidden" name="page" th:value="${currentPage}">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                                 <button type="submit" class="btn-icon toggle" title="Toggle status" aria-label="Toggle task status">
@@ -1039,7 +1101,7 @@
         </div>
     </div>
 
-    <div class="footer">TaskFlow &mdash; Built with Spring Boot</div>
+    <div class="footer">TaskFlow &mdash; One thing at a time.</div>
 
 </div>
 
@@ -1054,6 +1116,72 @@
         const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = nextTheme;
         localStorage.setItem('taskflow-theme', nextTheme);
+    });
+
+    const statusNotice = document.getElementById('status-notice');
+    let noticeTimer;
+    let statusUpdateInProgress = false;
+    function showStatusNotice(message, isError = false) {
+        clearTimeout(noticeTimer);
+        statusNotice.textContent = message;
+        statusNotice.classList.toggle('error', isError);
+        statusNotice.hidden = false;
+        noticeTimer = setTimeout(() => { statusNotice.hidden = true; }, 5000);
+    }
+
+    document.addEventListener('submit', async function (event) {
+        const form = event.target;
+        if (!form.matches('.toggle-form')) return;
+        event.preventDefault();
+        if (statusUpdateInProgress) return;
+        statusUpdateInProgress = true;
+        const item = form.closest('.task-item');
+        const taskId = item.dataset.taskId;
+        const wasCompleted = item.classList.contains('completed');
+        const taskTitle = item.querySelector('.task-title').textContent;
+        const toggleButtons = document.querySelectorAll('.toggle-form button');
+        toggleButtons.forEach(button => { button.disabled = true; });
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new URLSearchParams(new FormData(form)),
+                credentials: 'same-origin'
+            });
+            if (!response.ok) throw new Error('Request failed');
+            const updatedPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const newStats = updatedPage.querySelector('.stats');
+            const newProgress = updatedPage.querySelector('.progress-section');
+            const newList = updatedPage.querySelector('.task-list');
+            if (!newStats || !newProgress || !newList) throw new Error('Update could not be confirmed');
+            const updatedItem = Array.from(newList.children).find(row => row.dataset.taskId === taskId);
+            if (updatedItem && updatedItem.classList.contains('completed') === wasCompleted) {
+                throw new Error('Update could not be confirmed');
+            }
+            document.querySelector('.stats').replaceWith(newStats);
+            document.querySelector('.progress-section').replaceWith(newProgress);
+            const list = document.querySelector('.task-list');
+            const currentRows = new Map(Array.from(list.children, row => [row.dataset.taskId, row]));
+            const updatedIds = new Set();
+            Array.from(newList.children).forEach(newRow => {
+                const id = newRow.dataset.taskId;
+                updatedIds.add(id);
+                let row = currentRows.get(id);
+                if (!row || id === taskId) {
+                    if (row) row.replaceWith(newRow);
+                    row = newRow;
+                }
+                list.appendChild(row);
+            });
+            currentRows.forEach((row, id) => { if (!updatedIds.has(id)) row.remove(); });
+            const currentItem = Array.from(list.children).find(row => row.dataset.taskId === taskId);
+            if (currentItem) currentItem.querySelector('.task-check').focus({ preventScroll: true });
+            showStatusNotice('“' + taskTitle + '” marked ' + (wasCompleted ? 'pending.' : 'complete.'));
+        } catch (error) {
+            showStatusNotice('Could not confirm the update. Refresh the page to check the task status.', true);
+        } finally {
+            document.querySelectorAll('.toggle-form button').forEach(button => { button.disabled = false; });
+            statusUpdateInProgress = false;
+        }
     });
 
     function updateClock() {

@@ -27,6 +27,10 @@ public class Task {
 	@Column(nullable = false, length = 200)
 	private String title;
 
+	@Size(max = 2000)
+	@Column(length = 2000)
+	private String description;
+
 	private boolean completed;
 
 	@ManyToOne(optional = false)
@@ -42,6 +46,9 @@ public class Task {
 		   this.title = title;
 	   }
 	   
+	   public String getDescription() { return description; }
+	   public void setDescription(String description) { this.description = description; }
+
 	   public Long getId() {
 		   return id;
 	   }
